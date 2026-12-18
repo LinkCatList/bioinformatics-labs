@@ -1,7 +1,4 @@
 from Bio import SeqIO
-from pathlib import Path
-import pandas as pd
-import matplotlib.pyplot as plt
 
 class Genome:
     def __init__(self, source: str, is_file: bool = False):
@@ -30,14 +27,14 @@ class Genome:
             if key not in self.counts:
                 self.unknown_count += 1
     
-    def gc_content(self) -> float:
+    def gc_content(self) -> float | None:
         known_count = len(self.sequence) - self.unknown_count
         if known_count == 0:
             return None
         gc_count = self.counts["G"] + self.counts["C"]
         return gc_count / known_count * 100
 
-    def at_content(self) -> float:
+    def at_content(self) -> float | None:
         known_count = len(self.sequence) - self.unknown_count
         if known_count == 0:
             return None

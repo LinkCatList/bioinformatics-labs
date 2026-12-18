@@ -14,7 +14,7 @@ def general_analyze_genome(sequence_path: str) -> dict:
         "at_skew": genome.at_skew(),
     }
 
-def partial_analyze_genome(sequence: str, partial_length: int) -> dict:
+def partial_analyze_genome(sequence: str, partial_length: int) -> list[dict]:
     if partial_length <= 0:
         raise ValueError(f"invalid partial_length: {partial_length}")
 
@@ -35,4 +35,16 @@ def partial_analyze_genome(sequence: str, partial_length: int) -> dict:
             "at_skew": partial_genome.at_skew(),
         })
 
+    return result
+
+
+def cumulative_gc_skew(sequence: str) -> list:
+    result = []
+    cnt = 0
+    for i in sequence:
+        if i == "G":
+            cnt += 1
+        elif i == "C":
+            cnt -= 1
+        result.append(cnt)
     return result
