@@ -1,4 +1,6 @@
 from genome import Genome
+import pandas as pd
+import matplotlib.pyplot as plt
 
 def general_analyze_genome(sequence_path: str) -> dict:
     genome = Genome(sequence_path, is_file=True)
@@ -48,3 +50,78 @@ def cumulative_gc_skew(sequence: str) -> list:
             cnt -= 1
         result.append(cnt)
     return result
+
+def analyze_replication(genome: Genome, oric: int, terminus_start: int, terminus_end: int, name: str) -> None:
+    cumulative_gc_skew_results = cumulative_gc_skew(genome.sequence)
+    partial_results = partial_analyze_genome(
+        genome.sequence,
+        100_000
+    )
+
+    min_index = cumulative_gc_skew_results.index(min(cumulative_gc_skew_results))
+    max_index = cumulative_gc_skew_results.index(max(cumulative_gc_skew_results))
+
+    partial_df = pd.DataFrame(partial_results)
+    partial_df.to_csv(f"results/{name}_windows.csv", index=False)
+
+    fig, axes = plt.subplots(3, 1, figsize=(12, 8))
+    fig.subplots_adjust(hspace=0.6)
+
+    axes[0].plot(
+        partial_df["start"] / 1_000_000,
+        partial_df["gc_content"]
+    )
+
+    axes[0].set_xlabel("Genome position (Mbp)")
+    axes[0].set_ylabel("GC content (%)")
+    axes[0].set_title(f"GC content along {name} chromosome")
+
+
+    axes[1].plot(
+        partial_df["start"] / 1_000_000,
+        partial_df["gc_skew"]
+    )
+
+    axes[1].set_xlabel("Genome position (Mbp)")
+    axes[1].set_ylabel("GC skew")
+    axes[1].set_title(f"GC skew along {name} chromosome")
+
+    axes[2].plot(
+        cumulative_gc_skew_results
+    )
+
+    axes[2].scatter(
+        [min_index, max_index],
+        [
+            cumulative_gc_skew_results[min_index],
+            cumulative_gc_skew_results[max_index]
+        ],
+        color="black",
+        label="Global extrema",
+        zorder=5
+    )
+
+    axes[2].axvline(
+        x=oric,
+        color="red",
+        linestyle="--",
+        label="origin of replication"
+    )
+
+    axes[2].axvspan(
+        terminus_start,
+        terminus_end,  
+        alpha=0.2,
+        color="green",
+        label="terminus region"
+    )
+
+    axes[2].legend(loc="upper left")
+
+    axes[2].set_xlabel("Genome position (bp)")
+    axes[2].set_ylabel("Сumulative GC skew")
+    axes[2].set_title(f"Сumulative GC skew for {name} chromosome")
+
+    fig.savefig(f"results/{name}_profile.png", dpi=300)
+    plt.close(fig)
+
