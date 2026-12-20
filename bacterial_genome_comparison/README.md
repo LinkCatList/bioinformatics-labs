@@ -59,22 +59,17 @@ $$
 ### 3.1. Профили отдельных геномов
 
 **Escherichia coli**
-
+[Таблица оконных характеристик E. coli](results/ecoli_windows.csv)
 ![E. coli genome profile](results/ecoli_profile.png)
 
-[Таблица оконных характеристик E. coli](results/ecoli_windows.csv)
-
 **Salmonella enterica**
-
+[Таблица оконных характеристик Salmonella](results/salmonella_windows.csv)
 ![Salmonella genome profile](results/salmonella_profile.png)
 
-[Таблица оконных характеристик Salmonella](results/salmonella_windows.csv)
 
 **Bacillus subtilis**
-
-![B. subtilis genome profile](results/bsubtilis_profile.png)
-
 [Таблица оконных характеристик B. subtilis](results/bsubtilis_windows.csv)
+![B. subtilis genome profile](results/bsubtilis_profile.png)
 
 
 ## 4. Выводы
