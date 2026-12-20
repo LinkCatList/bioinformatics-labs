@@ -61,6 +61,22 @@ def analyze_replication(genome: Genome, oric: int, terminus_start: int, terminus
     min_index = cumulative_gc_skew_results.index(min(cumulative_gc_skew_results))
     max_index = cumulative_gc_skew_results.index(max(cumulative_gc_skew_results))
 
+    if oric < terminus_start:
+        arm_1 = genome.sequence[oric:terminus_start]
+        arm_2 = genome.sequence[terminus_end:] + genome.sequence[:oric]
+    else:
+        arm_1 = genome.sequence[oric:] + genome.sequence[:terminus_start]
+        arm_2 = genome.sequence[terminus_end:oric]
+
+    arm_1_genome = Genome(arm_1)
+    arm_2_genome = Genome(arm_2)
+
+    print(arm_1_genome.length)
+    print(arm_2_genome.length)
+
+    print(arm_1_genome.gc_skew())
+    print(arm_2_genome.gc_skew())
+
     partial_df = pd.DataFrame(partial_results)
     partial_df.to_csv(f"results/{name}_windows.csv", index=False)
 
