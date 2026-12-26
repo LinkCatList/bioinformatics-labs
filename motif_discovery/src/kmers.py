@@ -60,10 +60,3 @@ def expected_kmer_count(kmer: str, sequence_length: int, nucleotide_frequencies:
 
 def compare_kmer_counts(observed: int, expected: float) -> float:
     return observed / expected
-
-
-sequence = "AAATGC"
-frequencies = get_nucleotide_frequencies(sequence)
-kmers = find_kmers(sequence, 3)
-
-print(compare_kmer_counts(kmers["ATG"], expected_kmer_count("ATG", len(sequence), frequencies)))
